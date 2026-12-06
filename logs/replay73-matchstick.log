@@ -1,0 +1,18 @@
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+___  ___      _       _         _   _      _
+|  \/  |     | |     | |       | | (_)    | |
+| .  . | __ _| |_ ___| |__  ___| |_ _  ___| | __
+| |\/| |/ _` | __/ __| '_ \/ __| __| |/ __| |/ /
+| |  | | (_| | || (__| | | \__ \ |_| | (__|   <
+\_|  |_/\__,_|\__\___|_| |_|___/\__|_|\___|_|\_\
+Compiling...
+💬 Compiling replay73/replay73...
+Igniting tests 🔥
+replay73/replay73
+--------------------------------------------------
+  issue #73 pool replayed through real handlers:
+    √ replay - 62452.340ms
+          💬 REPLAY73|through block 24648748|tvl0=117100.540956|tvl1=15926.813617497451159905|liquidity=380035053994989537746|sqrtPrice=79235334379060484803220563933250650|tick=276325
+      💬 REPLAY73|through block 24669489|tvl0=34.143649|tvl1=33.367976945794096859|liquidity=0|sqrtPrice=79232019085578003849103782677537679|tick=276325
+All 1 tests passed! 😎
+[Sun, 06 Dec 2026 06:21:58 +0000] Program executed in: 116.237s.

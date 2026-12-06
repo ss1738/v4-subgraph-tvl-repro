@@ -1,0 +1,87 @@
+WARNING: The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested
+___  ___      _       _         _   _      _
+|  \/  |     | |     | |       | | (_)    | |
+| .  . | __ _| |_ ___| |__  ___| |_ _  ___| | __
+| |\/| |/ _` | __/ __| '_ \/ __| __| |/ __| |/ /
+| |  | | (_| | || (__| | | \__ \ |_| | (__|   <
+\_|  |_/\__,_|\__\___|_| |_|___/\__|_|\___|_|\_\
+Compiling...
+💬 Compiling handlers/handleunsubscription...
+💬 Compiling utils/pricing...
+💬 Compiling handlers/handlemodifyliquidity...
+💬 Compiling handlers/handleswap...
+💬 Compiling utils/liquiditymath/fullmath...
+💬 Compiling utils/tokens...
+💬 Compiling handlers/handletransfer...
+💬 Compiling handlers/handlesubscription...
+💬 Compiling utils/liquiditymath/liquidityamount...
+💬 Compiling handlers/handleinitialize...
+💬 Compiling utils/liquiditymath/sqrtpricemath...
+💬 Compiling utils/liquiditymath/tickmath...
+Igniting tests 🔥
+utils/pricing
+--------------------------------------------------
+  Price calculations:
+    √ calculateAmountUSD calculates correctly - 1.914ms
+    √ calculateAmountUSD handles zero amounts - 0.091ms
+    √ calculateAmountUSD handles very large numbers - 0.206ms
+  sqrtPriceX96ToTokenPrices:
+    √ calculates prices correctly for non-native tokens - 1.717ms
+    √ calculates prices correctly when token0 is native - 0.180ms
+    √ calculates prices correctly when token1 is native - 0.160ms
+utils/liquiditymath/tickmath
+--------------------------------------------------
+  TickMath:
+    √ MIN_TICK and MAX_TICK are correct - 0.529ms
+    √ MIN_SQRT_RATIO and MAX_SQRT_RATIO are correct - 0.057ms
+    getSqrtRatioAtTick:
+      √ returns the correct value for tick 0 - 1.274ms
+      √ returns the correct value for tick 1 - 0.416ms
+      √ returns the correct value for tick -1 - 0.247ms
+      √ returns the correct value for MIN_TICK - 1.733ms
+      √ returns the correct value for MAX_TICK - 1.567ms
+      √ returns the correct value for a large positive tick - 1.448ms
+      √ returns the correct value for a large negative tick - 1.443ms
+utils/liquiditymath/fullmath
+--------------------------------------------------
+  FullMath:
+    √ mulDivRoundingUp should correctly multiply and divide without rounding - 0.313ms
+    √ mulDivRoundingUp should round up when there is a remainder - 0.090ms
+    √ mulDivRoundingUp should handle large numbers - 0.037ms
+    √ mulDivRoundingUp should return one when product is less than denominator - 0.034ms
+    √ mulDivRoundingUp should handle zero inputs correctly - 0.035ms
+handlers/handletransfer
+--------------------------------------------------
+  handleTransfer:
+    √ success - updates position owner - 6.660ms
+    √ creates new position if not found - 0.483ms
+utils/tokens
+--------------------------------------------------
+  Token utilities:
+    √ fetchTokenSymbol returns native token symbol - 0.186ms
+    √ fetchTokenSymbol returns overridden token symbol - 0.188ms
+    √ fetchTokenName returns native token name - 0.112ms
+    √ fetchTokenName returns overridden token name - 0.038ms
+    √ fetchTokenTotalSupply returns zero for native token - 0.198ms
+    √ fetchTokenDecimals returns native token decimals - 0.105ms
+    √ fetchTokenDecimals returns overridden token decimals - 0.038ms
+handlers/handleswap
+--------------------------------------------------
+  handleSwap:
+    𝖷 success - 11.725ms
+handlers/handleunsubscription
+--------------------------------------------------
+  handleUnsubscription:
+    √ success - 0.967ms
+handlers/handleinitialize
+--------------------------------------------------
+  handleInitialize:
+    𝖷 success - 0.827ms
+  getEthPriceInUSD:
+thread 'main' panicked at '🆘 Unexpected error upon calling hook: Missing value for non-nullable field 'isExternalLiquidity' for an entity of type 'Pool'.
+wasm backtrace:
+    0: 0x607a - <unknown>!src/types/schema/Pool#save
+    1: 0x7bbd - <unknown>!start:tests/handlers/constants~anonymous|3
+    2: 0x85b8 - <unknown>!start:tests/handlers/handleInitialize.test~anonymous|1~anonymous|0
+', src/test_suite.rs:51:17
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

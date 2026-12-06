@@ -1,0 +1,5 @@
+Initialize fee=5 tickSpacing=1 hooks=0x0000000000000000000000000000000000000000 sqrtP=79259753758650901489238175464340753 tick=276332
+swap fees seen (pips): [5]
+positions: 15 nonzero at end: 0
+{"label": "through block 24648748", "block": 24648748, "swaps": 5694, "modifies": 23, "mapping_tvl0": 117100540956, "mapping_tvl1": 15926813617497451159905, "opposite_sign_tvl0": -161288925658, "opposite_sign_tvl1": 293828682289621814125539, "principal_held0": 117075562517, "principal_held1": 15902524638758467505689, "sqrtPriceX96": 79235334379060484803220563933250650, "tick": 276325}
+{"label": "end of logs", "block": 24669489, "swaps": 7556, "modifies": 30, "mapping_tvl0": 34143649, "mapping_tvl1": 33367976945794096859, "opposite_sign_tvl0": -313627686173, "opposite_sign_tvl1": 313055683258922866731673, "principal_held0": 0, "principal_held1": 0, "sqrtPriceX96": 79232019085578003849103782677537679, "tick": 276325}
